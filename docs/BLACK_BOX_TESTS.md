@@ -1,6 +1,6 @@
 # Yogi Bear black box testing
 
-This report records the updated game's visible behavior, input validation and database error handling. All thirteen screenshots were recreated from the current game build on 4 December 2026. They show the detective rangers, SimpleTrees pines, chest artwork still called golden baskets, system-default UI font and header without the former subtitle.
+This report records the updated game's visible behavior, input validation and database error handling. All thirteen screenshots were recreated from the current game build on 4 December 2026. They show the detective rangers, SimpleTrees pines, chest artwork still called golden baskets, system-default UI font and header without the former subtitle. The pause heading reads “Paused” and the footer reads “Collect all golden baskets to proceed to next park.”
 
 ## Test environment and method
 
@@ -15,7 +15,7 @@ All thirteen recorded cases completed successfully. These GUI checks supplement 
 | Case | Expected visible behavior | Result |
 | --- | --- | --- |
 | 1. Start and updated artwork | Park 1 starts with score 0, three lives and eight golden baskets. | Passed |
-| 2. Pause | The board is dimmed and a resume instruction is displayed. | Passed |
+| 2. Pause | The board is dimmed, the heading reads “Paused”, and a resume instruction is displayed. | Passed |
 | 3. Empty high scores | The leaderboard displays its empty-state message and the Rank, Player, Baskets and Park columns without invented entries. | Passed |
 | 4. How to play | The rules explain movement, obstacles, ranger proximity, three lives, respawn protection, collection, pause and saving. | Passed |
 | 5. Collection and next park | Park 2 is loaded with score 8, three lives, nine remaining golden baskets and a reset level timer. | Passed |
@@ -42,7 +42,7 @@ All thirteen recorded cases completed successfully. These GUI checks supplement 
 
 **Action:** Press P during active play.
 
-**Observed:** The board is dimmed and a resume instruction is displayed. The surrounding status and movement instructions remain readable. Clock and patrol freezing are covered by the model tests; this image records the visible paused state.
+**Observed:** The board is dimmed, the heading reads “Paused”, and a resume instruction is displayed. The surrounding status and movement instructions remain readable. Clock and patrol freezing are covered by the model tests; this image records the visible paused state.
 
 ![Pause in the updated Yogi Bear game](screenshots/02-paused.png)
 
