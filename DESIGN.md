@@ -141,7 +141,7 @@ Ranger boundaries have (6 × 6) round-rectangle arcs and entrance markers have (
 
 ### Status header and keyboard guidance
 
-A title at left and four labeled values at right provide a stable reading order. Remaining basket count and the current safety instruction sit above the board. The footer permanently explains movement, pause and gold baskets. Metrics use digits and words rather than decorative glyph icons.
+A title at left and four labeled values at right provide a stable reading order. Remaining basket count and the current safety instruction sit above the board. The footer permanently explains movement and pause. Its right-aligned instruction reads “Collect all golden baskets to proceed to next park.” and is positioned using the current font metrics. Metrics use digits and words rather than decorative glyph icons.
 
 ### Park board and collectibles
 
@@ -153,7 +153,7 @@ Use the supplied (32px) idle and walking sprite sheets. Frames advance every (12
 
 ### Pause and game over
 
-Pause centers “Taking a breather” and a resume instruction on the dimmed board. Game over uses “The picnic is over” and a restart instruction before native name entry appears. P and Esc toggle pause; losing window focus pauses play and clears held movement. The Game menu switches its Pause item to Resume. The Swing loop repaints every (25ms); held movement steps at (140ms). These timings describe shipped behavior, not easing curves.
+Pause centers “Paused” and a resume instruction on the dimmed board. Game over uses “The picnic is over” and a restart instruction before native name entry appears. P and Esc toggle pause; losing window focus pauses play and clears held movement. The Game menu switches its Pause item to Resume. The Swing loop repaints every (25ms); held movement steps at (140ms). These timings describe shipped behavior, not easing curves.
 
 ### Native menu, name entry and score dialogs
 

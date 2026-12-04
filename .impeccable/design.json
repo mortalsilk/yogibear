@@ -204,7 +204,7 @@
       "kind": "custom",
       "refersTo": "board-overlay",
       "description": "Board-only veil with centered heading and resume instruction; reduced preview extent.",
-      "html": "<div class=\"ds-paused\"><div><strong>Taking a breather</strong><p>Press P or Esc to return to the park</p></div></div>",
+      "html": "<div class=\"ds-paused\"><div><strong>Paused</strong><p>Press P or Esc to return to the park</p></div></div>",
       "css": ".ds-paused { width:440px; height:220px; display:grid; place-items:center; text-align:center; color:#f5f1e1; background:linear-gradient(rgba(23,45,34,.843137),rgba(23,45,34,.843137)),#c2d39d; } .ds-paused strong { font-family:system-ui; font-size:36px; font-weight:700; } .ds-paused p { font-family:system-ui; font-size:15px; margin:15px 0 0; }"
     }
   ],

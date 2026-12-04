@@ -150,7 +150,7 @@ final class GamePanel extends JPanel {
         canvas.fillRect(0, 0, width, height);
         canvas.setColor(PAPER);
         canvas.setFont(getFont().deriveFont(Font.BOLD, 36f));
-        drawCentered(canvas, model.isGameOver() ? "The picnic is over" : "Taking a breather", width, height / 2 - 10);
+        drawCentered(canvas, model.isGameOver() ? "The picnic is over" : "Paused", width, height / 2 - 10);
         canvas.setFont(getFont().deriveFont(Font.PLAIN, 15f));
         drawCentered(canvas, model.isGameOver() ? "Game → Restart begins a fresh adventure" : "Press P or Esc to return to the park", width, height / 2 + 25);
     }
@@ -166,6 +166,8 @@ final class GamePanel extends JPanel {
         canvas.setFont(getFont().deriveFont(Font.PLAIN, 12f));
         canvas.drawString("Move Yogi", 30, getHeight() - 19);
         canvas.drawString("P / Esc   Pause", getWidth() / 2 - 70, getHeight() - 35);
-        canvas.drawString("Golden baskets: collect all to explore the next park", getWidth() - 320, getHeight() - 35);
+        String instruction = "Collect all golden baskets to proceed to next park.";
+        int instructionLeft = getWidth() - 28 - canvas.getFontMetrics().stringWidth(instruction);
+        canvas.drawString(instruction, instructionLeft, getHeight() - 35);
     }
 }
