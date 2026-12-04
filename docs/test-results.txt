@@ -1,0 +1,76 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -----------------------< hu.yogibear:yogi-bear >------------------------
+[INFO] Building yogi-bear 1.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ yogi-bear ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ yogi-bear ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug release 17] to target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ yogi-bear ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ yogi-bear ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-test) @ yogi-bear ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running hu.yogibear.model.ScoreRepositoryTest
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/home/tintin/.m2/repository/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.295 s -- in hu.yogibear.model.ScoreRepositoryTest
+[INFO] Running hu.yogibear.model.LevelGeneratorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in hu.yogibear.model.LevelGeneratorTest
+[INFO] Running hu.yogibear.model.GameModelTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in hu.yogibear.model.GameModelTest
+[INFO] Running hu.yogibear.model.RangerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in hu.yogibear.model.RangerTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ yogi-bear ---
+[INFO] Building jar: /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/target/yogi-bear.jar
+[INFO]
+[INFO] --- maven-assembly-plugin:3.7.1:single (executable-jar) @ yogi-bear ---
+[WARNING] Artifact: hu.yogibear:yogi-bear:jar:1.0.0 references the same file as the assembly destination file. Moving it to a temporary location for inclusion.
+[INFO] Building jar: /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/target/yogi-bear.jar
+[WARNING] Configuration option 'appendAssemblyId' is set to false.
+Instead of attaching the assembly file: /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/target/yogi-bear.jar, it will become the file for main project artifact.
+NOTE: If multiple descriptors or descriptor-formats are provided for this project, the value of this file will be non-deterministic!
+[WARNING] Replacing pre-existing project main-artifact file: /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/target/archive-tmp/yogi-bear.jar
+with assembly file: /home/tintin/MEGA/WORKSPACES/s3-progtech/assignment-3/target/yogi-bear.jar
+[INFO]
+[INFO] >>> maven-javadoc-plugin:3.11.2:javadoc (default-cli) > generate-sources @ yogi-bear >>>
+[INFO]
+[INFO] <<< maven-javadoc-plugin:3.11.2:javadoc (default-cli) < generate-sources @ yogi-bear <<<
+[INFO]
+[INFO]
+[INFO] --- maven-javadoc-plugin:3.11.2:javadoc (default-cli) @ yogi-bear ---
+[INFO] Configuration changed, re-generating javadoc.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.622 s
+[INFO] Finished at: 2026-12-04T16:12:10+01:00
+[INFO] ------------------------------------------------------------------------

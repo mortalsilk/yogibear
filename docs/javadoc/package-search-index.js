@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"hu.yogibear"},{"l":"hu.yogibear.model"},{"l":"hu.yogibear.view"}];updateSearchResults();

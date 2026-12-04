@@ -1,0 +1,48 @@
+digraph Classes {
+    graph [rankdir=TB, bgcolor="#faf8f0", nodesep=0.25, ranksep=0.6, fontname="DejaVu Sans", label="Yogi Bear · Model–View class diagram", labelloc=t, fontsize=22, pad=0.3];
+    node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#f4f0df", color="#31533d"];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#52684e", arrowsize=0.8];
+    YogiBear [label="{YogiBear|+ main(arguments) : void}"];
+    subgraph cluster_view {
+        label="hu.yogibear.view · Swing and Graphics2D"; color="#b19b6b";
+        GameWindow [label="{GameWindow : JFrame|- model : GameModel\l- panel : GamePanel\l- scoreDialogs : ScoreDialogs\l- timer : Timer\l|+ start()\l- updateGame()\l- bindKeys()\l}"];
+        GamePanel [label="{GamePanel : JPanel|- model : GameModel\l- sprites : BearSprites\l|# paintComponent(graphics)\l~ animate(elapsed, walking)\l}"];
+        ScoreDialogs [label="{ScoreDialogs|- repository : ScoreRepository\l|~ offerSave(model)\l~ showTopTen()\l}"];
+        BearSprites [label="{BearSprites|- idle : BufferedImage\l- walk : BufferedImage\l|~ draw(graphics, pose)\l}"];
+    }
+    subgraph cluster_model {
+        label="hu.yogibear.model · no dependency on the view"; color="#67885b";
+        GameModel [label="{GameModel|- levelSource : LevelSource\l- level : Level\l- player : Position\l- baskets : Set of Position\l- rangers : List of Ranger\l- lives, score, levelNumber : int\l- elapsedMillis : long\l|+ move(direction)\l+ advanceTime(milliseconds)\l+ restart()\l+ togglePause()\l}"];
+        LevelSource [label="{«interface» LevelSource|+ create(levelNumber) : Level}"];
+        LevelGenerator [label="{LevelGenerator|- random : Random\l|+ create(levelNumber) : Level\l- findSafeTiles(terrain)\l}"];
+        Level [label="{Level|- terrain : Terrain[][]\l- entrance : Position\l- baskets : Set of Position\l|+ isWalkable(position)\l+ createRangers()\l}"];
+        Ranger [label="{Ranger|- start, end, position : Position\l- returning : boolean\l|~ advance()\l+ getPosition()\l}"];
+        Position [label="{«record» Position|column, row : int|+ next(direction)\l+ distanceTo(other)\l}"];
+        Direction [label="{«enum» Direction|UP, DOWN, LEFT, RIGHT}"];
+        Terrain [label="{«enum» Terrain|GRASS, TREE, MOUNTAIN}"];
+        HighScore [label="{«record» HighScore|playerName : String\lbaskets, level : int\l}"];
+        ScoreRepository [label="{«interface» ScoreRepository|+ save(score)\l+ findTopTen() : List of HighScore\l}"];
+        SqliteScoreRepository [label="{SqliteScoreRepository|- databasePath : Path\l|+ save(score)\l+ findTopTen()\l- open() : Connection\l}"];
+    }
+    YogiBear -> GameWindow [label="creates"];
+    YogiBear -> GameModel [label="creates"];
+    YogiBear -> SqliteScoreRepository [label="creates"];
+    GameWindow -> GamePanel [arrowtail=diamond, dir=back, label="1"];
+    GameWindow -> ScoreDialogs [arrowtail=diamond, dir=back, label="1"];
+    GameWindow -> GameModel [label="sends input"];
+    GamePanel -> GameModel [label="reads"];
+    GamePanel -> BearSprites [arrowtail=diamond, dir=back, label="1"];
+    ScoreDialogs -> ScoreRepository [label="uses"];
+    GameModel -> LevelSource [label="uses"];
+    GameModel -> Level [label="1"];
+    GameModel -> Ranger [arrowtail=diamond, dir=back, label="0..*"];
+    GameModel -> Position [label="player"];
+    LevelGenerator -> LevelSource [style=dashed, arrowhead=empty];
+    LevelGenerator -> Level [style=dashed, label="creates"];
+    Level -> Terrain [label="tiles"];
+    Level -> Position [label="entrance / baskets"];
+    Ranger -> Position [label="patrol"];
+    Position -> Direction [label="uses"];
+    SqliteScoreRepository -> ScoreRepository [style=dashed, arrowhead=empty];
+    ScoreRepository -> HighScore [label="stores / returns"];
+}

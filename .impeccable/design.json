@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T15:15:18.268370+00:00",
+  "title": "Design System: Yogi Bear",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0216 95.29)",
+          "oklch(27% 0.0216 95.29)",
+          "oklch(39% 0.0216 95.29)",
+          "oklch(51% 0.0216 95.29)",
+          "oklch(63% 0.0216 95.29)",
+          "oklch(75% 0.0216 95.29)",
+          "oklch(87% 0.0216 95.29)",
+          "oklch(95% 0.0216 95.29)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0476 159.19)",
+          "oklch(27% 0.0487 159.19)",
+          "oklch(39% 0.0487 159.19)",
+          "oklch(51% 0.0487 159.19)",
+          "oklch(63% 0.0487 159.19)",
+          "oklch(75% 0.0487 159.19)",
+          "oklch(87% 0.0487 159.19)",
+          "oklch(95% 0.0476 159.19)"
+        ]
+      },
+      "grass": {
+        "role": "secondary",
+        "displayName": "Grass",
+        "tonalRamp": [
+          "oklch(15% 0.0476 122.20)",
+          "oklch(27% 0.0744 122.20)",
+          "oklch(39% 0.0744 122.20)",
+          "oklch(51% 0.0744 122.20)",
+          "oklch(63% 0.0744 122.20)",
+          "oklch(75% 0.0744 122.20)",
+          "oklch(87% 0.0744 122.20)",
+          "oklch(95% 0.0476 122.20)"
+        ]
+      },
+      "grass-alternate": {
+        "role": "secondary",
+        "displayName": "Grass Alternate",
+        "tonalRamp": [
+          "oklch(15% 0.0476 122.79)",
+          "oklch(27% 0.0763 122.79)",
+          "oklch(39% 0.0763 122.79)",
+          "oklch(51% 0.0763 122.79)",
+          "oklch(63% 0.0763 122.79)",
+          "oklch(75% 0.0763 122.79)",
+          "oklch(87% 0.0763 122.79)",
+          "oklch(95% 0.0476 122.79)"
+        ]
+      },
+      "tree": {
+        "role": "secondary",
+        "displayName": "Tree",
+        "tonalRamp": [
+          "oklch(15% 0.0476 151.15)",
+          "oklch(27% 0.0695 151.15)",
+          "oklch(39% 0.0695 151.15)",
+          "oklch(51% 0.0695 151.15)",
+          "oklch(63% 0.0695 151.15)",
+          "oklch(75% 0.0695 151.15)",
+          "oklch(87% 0.0695 151.15)",
+          "oklch(95% 0.0476 151.15)"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Gold",
+        "tonalRamp": [
+          "oklch(15% 0.0476 83.81)",
+          "oklch(27% 0.0977 83.81)",
+          "oklch(39% 0.1352 83.81)",
+          "oklch(51% 0.1436 83.81)",
+          "oklch(63% 0.1436 83.81)",
+          "oklch(75% 0.1246 83.81)",
+          "oklch(87% 0.0820 83.81)",
+          "oklch(95% 0.0476 83.81)"
+        ]
+      },
+      "basket-outline": {
+        "role": "tertiary",
+        "displayName": "Basket Outline",
+        "tonalRamp": [
+          "oklch(15% 0.0476 56.33)",
+          "oklch(27% 0.0809 56.33)",
+          "oklch(39% 0.0809 56.33)",
+          "oklch(51% 0.0809 56.33)",
+          "oklch(63% 0.0809 56.33)",
+          "oklch(75% 0.0809 56.33)",
+          "oklch(87% 0.0809 56.33)",
+          "oklch(95% 0.0476 56.33)"
+        ]
+      },
+      "entrance": {
+        "role": "tertiary",
+        "displayName": "Entrance",
+        "tonalRamp": [
+          "oklch(15% 0.0476 94.16)",
+          "oklch(27% 0.0704 94.16)",
+          "oklch(39% 0.0704 94.16)",
+          "oklch(51% 0.0704 94.16)",
+          "oklch(63% 0.0704 94.16)",
+          "oklch(75% 0.0704 94.16)",
+          "oklch(87% 0.0704 94.16)",
+          "oklch(95% 0.0476 94.16)"
+        ]
+      },
+      "protection": {
+        "role": "tertiary",
+        "displayName": "Protection",
+        "tonalRamp": [
+          "oklch(15% 0.0476 97.73)",
+          "oklch(27% 0.0977 97.73)",
+          "oklch(39% 0.1125 97.73)",
+          "oklch(51% 0.1125 97.73)",
+          "oklch(63% 0.1125 97.73)",
+          "oklch(75% 0.1125 97.73)",
+          "oklch(87% 0.0820 97.73)",
+          "oklch(95% 0.0476 97.73)"
+        ]
+      },
+      "ranger-outline": {
+        "role": "tertiary",
+        "displayName": "Ranger Outline",
+        "tonalRamp": [
+          "oklch(15% 0.0476 33.97)",
+          "oklch(27% 0.0977 33.97)",
+          "oklch(39% 0.1352 33.97)",
+          "oklch(51% 0.1374 33.97)",
+          "oklch(63% 0.1374 33.97)",
+          "oklch(75% 0.1246 33.97)",
+          "oklch(87% 0.0820 33.97)",
+          "oklch(95% 0.0476 33.97)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0476 132.98)",
+          "oklch(27% 0.0599 132.98)",
+          "oklch(39% 0.0599 132.98)",
+          "oklch(51% 0.0599 132.98)",
+          "oklch(63% 0.0599 132.98)",
+          "oklch(75% 0.0599 132.98)",
+          "oklch(87% 0.0599 132.98)",
+          "oklch(95% 0.0476 132.98)"
+        ]
+      },
+      "pause-veil": {
+        "role": "neutral",
+        "displayName": "Pause Veil",
+        "tonalRamp": [
+          "oklch(15% 0.0350 161.13)",
+          "oklch(27% 0.0350 161.13)",
+          "oklch(39% 0.0350 161.13)",
+          "oklch(51% 0.0350 161.13)",
+          "oklch(63% 0.0350 161.13)",
+          "oklch(75% 0.0350 161.13)",
+          "oklch(87% 0.0350 161.13)",
+          "oklch(95% 0.0350 161.13)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Board state heading",
+        "purpose": "Pause and game-over heading in Java logical Serif."
+      },
+      "title": {
+        "displayName": "Game title",
+        "purpose": "GamePanel header in Java logical Serif."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "sprite-frame",
+        "value": "120ms",
+        "purpose": "Idle/walk frame interval; clock also advances during pause."
+      },
+      {
+        "name": "swing-loop",
+        "value": "25ms",
+        "purpose": "Swing timer repaint/update interval."
+      },
+      {
+        "name": "held-movement",
+        "value": "140ms",
+        "purpose": "Player movement repeat interval."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Statistic",
+      "kind": "custom",
+      "refersTo": "statistic",
+      "description": "Functional label above a bold live value.",
+      "html": "<div class=\"ds-stat\"><span>PARK</span><strong>01</strong></div>",
+      "css": ".ds-stat { color:#214130; font-family:sans-serif; } .ds-stat span { display:block; font-size:11px; } .ds-stat strong { display:block; margin-top:5px; font-size:23px; font-weight:700; }"
+    },
+    {
+      "name": "Basket",
+      "kind": "custom",
+      "refersTo": "basket",
+      "description": "Gold collectible with brown handle and outline; sampled at a 42px cell.",
+      "html": "<svg class=\"ds-basket\" width=\"42\" height=\"42\" viewBox=\"0 0 42 42\" aria-label=\"Picnic basket\"><path d=\"M14 17 A7 7 0 0 1 28 17\" fill=\"none\" stroke=\"#71431f\" stroke-width=\"2\"/><rect x=\"10\" y=\"17\" width=\"21\" height=\"14\" rx=\"2\" fill=\"#f4bf4a\" stroke=\"#71431f\" stroke-width=\"2\"/><path d=\"M10 22H31\" stroke=\"#71431f\" stroke-width=\"2\"/></svg>",
+      "css": ".ds-basket { background:#c2d39d; }"
+    },
+    {
+      "name": "Entrance",
+      "kind": "custom",
+      "refersTo": "entrance",
+      "description": "Permanent pale entrance square with a dark border.",
+      "html": "<svg class=\"ds-entrance\" width=\"42\" height=\"42\" viewBox=\"0 0 42 42\" aria-label=\"Entrance\"><rect x=\"3\" y=\"3\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#f1e2ad\" stroke=\"#214130\" stroke-width=\"2\"/></svg>",
+      "css": ".ds-entrance { background:#c2d39d; }"
+    },
+    {
+      "name": "Ranger",
+      "kind": "custom",
+      "refersTo": "ranger",
+      "description": "Red tile outline and uniform figure identify the hazard.",
+      "html": "<svg class=\"ds-ranger\" width=\"42\" height=\"42\" viewBox=\"0 0 42 42\" aria-label=\"Ranger\"><rect x=\"2\" y=\"2\" width=\"38\" height=\"38\" rx=\"3\" fill=\"none\" stroke=\"#a4402a\" stroke-width=\"2\"/><ellipse cx=\"21\" cy=\"17\" rx=\"7\" ry=\"7\" fill=\"#ebbe8b\"/><rect x=\"10\" y=\"21\" width=\"21\" height=\"14\" rx=\"2.5\" fill=\"#3b4c31\"/><path d=\"M14 7H28V14H14Z M8 14H33V17H8Z\" fill=\"#694a2a\"/><circle cx=\"25\" cy=\"26\" r=\"2\" fill=\"#f4bf4a\"/></svg>",
+      "css": ".ds-ranger { background:#c2d39d; }"
+    },
+    {
+      "name": "Paused board",
+      "kind": "custom",
+      "refersTo": "board-overlay",
+      "description": "Board-only veil with centered heading and resume instruction; reduced preview extent.",
+      "html": "<div class=\"ds-paused\"><div><strong>Taking a breather</strong><p>Press P or Esc to return to the park</p></div></div>",
+      "css": ".ds-paused { width:440px; height:220px; display:grid; place-items:center; text-align:center; color:#f5f1e1; background:linear-gradient(rgba(23,45,34,.843137),rgba(23,45,34,.843137)),#c2d39d; } .ds-paused strong { font-family:serif; font-size:36px; font-weight:700; } .ds-paused p { font-family:sans-serif; font-size:15px; margin:15px 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Park trail map",
+    "overview": "A quiet cream surround and forest ink frame a simple, readable park board. Olive checkerboard tiles distinguish discrete movement; flat trees, mountains, baskets and rangers keep the Graphics2D drawing understandable at third-semester level.\n\nThe supplied bear sprite sheets provide the character detail. Java logical fonts and standard Swing menus and dialogs preserve portability; this is a desktop game rather than a web component system.",
+    "keyCharacteristics": [
+      "Natural map colors with gold collectibles.",
+      "A dominant, centered tile board with visible keyboard guidance.",
+      "Crisp supplied sprites beside simple procedural scenery.",
+      "Native Swing menus, input and score dialogs."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Hazard Rule",
+        "body": "Identify rangers by their outlined tile and figure as well as color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Board State Rule",
+        "body": "Dim only the board for pause and game over; keep the surrounding status and keyboard guidance visible.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the supplied idle and walking sprite sheets and nearest-neighbor scaling.",
+      "Do keep the board centered and all instructions visible at the preferred and minimum window sizes.",
+      "Do use native Swing controls for menus, name entry, score tables and recovery dialogs."
+    ],
+    "donts": [
+      "Don't replace the simple Graphics2D scenery with elaborate generated artwork.",
+      "Don't encode ranger danger or respawn protection using color alone.",
+      "Don't freeze a particular operating system’s menu or dialog appearance into custom game tokens."
+    ]
+  }
+}
