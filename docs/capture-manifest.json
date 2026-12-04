@@ -1,0 +1,88 @@
+{
+  "applicationRevision": "13da36690014e5e908e0e0c98e75238a47d79e46",
+  "capturedAtUtc": "2026-12-04T15:38:29.041386+00:00",
+  "captureMethod": "Live Swing root panes and visible owned dialogs rendered on the event dispatch thread, without operating-system decorations.",
+  "captureTool": "../tools/CaptureApplication.java",
+  "captureToolSha256": "c095ccafefb3a59b046747412678513b0c2946e50ac62e2c66c00c945711ce07",
+  "verifiedCases": 13,
+  "screenshots": [
+    {
+      "file": "screenshots/01-gameplay.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "0a9bcac29152935d13d1d176286dfc2713fd56aa599d9c7cfcfd2ec378ec6754"
+    },
+    {
+      "file": "screenshots/02-paused.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "e730cdd1142b5c9b361ce19c752a5e7e0a74eeb3bb56cb27525798b924db71da"
+    },
+    {
+      "file": "screenshots/03-empty-scores.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "39b5516fd35178686270570593ba8cd2e7cd26010c63453fc8f8115131e5579e"
+    },
+    {
+      "file": "screenshots/04-help.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "6d5ed7d609aafb9226b44dbc0ecf08670d0de407bb1acf95b028f3644025b40b"
+    },
+    {
+      "file": "screenshots/05-next-level.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "65d01df776089c72178ea4e62dbf3531ac1b8e9221e6368a2e52dff0d6a42ab4"
+    },
+    {
+      "file": "screenshots/06-restarted.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "84e5fcb719a46f31795ee5a68ea5f4095a159a738428e847c62fe5864b28dad6"
+    },
+    {
+      "file": "screenshots/07-game-over.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "668cd6b38a420eec53e4910f3e9f4fb9d7fa33d05cfde9c071c5d722dc14fed0"
+    },
+    {
+      "file": "screenshots/08-name-error.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "f73f3b4af3456d546980eb8ebae00799a9d389124e6b5dab6e75d789c280f36d"
+    },
+    {
+      "file": "screenshots/09-saved-score.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "437c806b335abf3b013fc559f5c195b9e2049edd322534ff34dcb7cb4fb263ee"
+    },
+    {
+      "file": "screenshots/10-persisted-score.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "cfd9a8c427307725dfc0b529db57700c014cf51e9a44ee13bfaaffdf11092192"
+    },
+    {
+      "file": "screenshots/11-database-error.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "fc85382671245e01678690ca688aa7cec9132d80a59f3aaadd3857d0b93e7ff4"
+    },
+    {
+      "file": "screenshots/12-minimum-size.png",
+      "width": 810,
+      "height": 790,
+      "sha256": "5ada7e3d849ee5680d5de234754546faab8c88997fe050be44a47d20d0e528f3"
+    },
+    {
+      "file": "screenshots/13-respawn.png",
+      "width": 900,
+      "height": 833,
+      "sha256": "06df5c776100a4fb344c1eb47de4decc020d3ea4c406d32c3bfde1b4e84128fc"
+    }
+  ]
+}

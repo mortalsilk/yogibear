@@ -152,9 +152,35 @@ The final verification run passed all 26 tests without failures, errors or skips
 
 ## Black-box testing
 
-The reproducible capture tool in [tools/CaptureApplication.java](../tools/CaptureApplication.java) launches the real Swing window with a temporary SQLite database. The basic phase uses a seeded production generator; the loss phase uses the same generated terrain with a short, near-entrance patrol fixture to reach score dialogs reliably. Game controls invoke the registered Swing key-binding actions; menus invoke the same Swing actions as a click, and Robot enters text in native dialogs. This avoids dependence on a window manager for restoring keyboard focus in Xvfb. The script does not change live game state. Its separate route planner knows the generated layout, then supplies only the corresponding key-binding actions to the application. The loss fixture is injected at construction through the same LevelSource interface; it does not edit an active game or bypass any life-loss rules. This is supplementary GUI evidence, outside the model-only JUnit suite.
+The reproducible capture tool in [tools/CaptureApplication.java](../tools/CaptureApplication.java) launches the real Swing window with a temporary SQLite database. The basic phase uses a seeded production generator; the loss phase uses the same generated terrain with a short, near-entrance patrol fixture to reach score dialogs reliably. Game controls invoke the registered Swing key-binding actions; menus invoke the same Swing actions as a click, and Robot enters text in native dialogs. This avoids dependence on a window manager for restoring keyboard focus in Xvfb. Captures render the live Swing root pane and visible owned dialog content on the event dispatch thread, omitting operating-system decorations and avoiding screen-coordinate artifacts. The script does not change live game state. Its separate route planner knows the generated layout, then supplies only the corresponding key-binding actions to the application. The loss fixture is injected at construction through the same LevelSource interface; it does not edit an active game or bypass any life-loss rules. This is supplementary GUI evidence, outside the model-only JUnit suite.
 
-Screenshots and observed results are recorded in [BLACK_BOX_TESTS.md](BLACK_BOX_TESTS.md).
+The following screenshots were recreated from the updated game build on 4 December 2026. They show the detective rangers, SimpleTrees pines, chest artwork still named golden baskets, the system-default UI font and the header without its former subtitle. The complete thirteen-case evidence set, actions and observations are included in [BLACK_BOX_TESTS.md](BLACK_BOX_TESTS.md). Capture provenance and image hashes are recorded in [capture-manifest.json](capture-manifest.json).
+
+### Updated game display
+
+Park one starts with three lives, score zero and eight golden baskets. The entire board and keyboard instructions remain visible.
+
+![Updated game with detective rangers, SimpleTrees pines and golden basket chest artwork](screenshots/01-gameplay.png)
+
+### Collection and level progression
+
+Collecting all eight golden baskets loads park two. The score remains eight, all three lives remain, nine new golden baskets appear and the level timer resets.
+
+![Park two after collecting all eight golden baskets](screenshots/05-next-level.png)
+
+### Input validation
+
+Submitting an empty name displays a corrective warning and returns the player to name entry instead of saving an invalid score.
+
+![Blank-name validation warning in the updated game](screenshots/08-name-error.png)
+
+### Database error handling
+
+An inaccessible database produces a recoverable error dialog. Closing the dialog returns to play; failed reads are not reported as an empty successful leaderboard.
+
+![Database error dialog over the updated game](screenshots/11-database-error.png)
+
+The full black-box report also embeds pause, help, empty and saved leaderboards, persistence, restart, minimum window size, respawn and final-life name entry screenshots.
 
 ## Scope and limitations
 

@@ -3,6 +3,7 @@ import hu.yogibear.view.GameWindow;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
 import java.nio.file.*;
 import java.util.*;
 import java.util.List;
@@ -247,9 +248,24 @@ public final class CaptureApplication {
 
     private static void capture(String filename) throws Exception {
         Thread.sleep(300);
-        Rectangle[] bounds = {null};
-        SwingUtilities.invokeAndWait(() -> bounds[0] = window.getBounds());
-        ImageIO.write(robot.createScreenCapture(bounds[0]), "png", output.resolve(filename).toFile());
+        BufferedImage[] captured = {null};
+        SwingUtilities.invokeAndWait(() -> {
+            BufferedImage screenshot = new BufferedImage(window.getWidth(), window.getHeight(), BufferedImage.TYPE_INT_RGB);
+            Graphics2D graphics = screenshot.createGraphics();
+            // Capture live Swing painting without relying on a window manager's screen coordinates.
+            window.getRootPane().printAll(graphics);
+            for (Window candidate : Window.getWindows()) {
+                if (candidate instanceof JDialog dialog && dialog.isShowing() && dialog.getOwner() == window) {
+                    Graphics2D dialogGraphics = (Graphics2D) graphics.create();
+                    dialogGraphics.translate(dialog.getX() - window.getX(), dialog.getY() - window.getY());
+                    dialog.getRootPane().printAll(dialogGraphics);
+                    dialogGraphics.dispose();
+                }
+            }
+            graphics.dispose();
+            captured[0] = screenshot;
+        });
+        ImageIO.write(captured[0], "png", output.resolve(filename).toFile());
         System.out.println(filename);
     }
 }
