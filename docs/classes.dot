@@ -6,9 +6,11 @@ digraph Classes {
     subgraph cluster_view {
         label="hu.yogibear.view · Swing and Graphics2D"; color="#b19b6b";
         GameWindow [label="{GameWindow : JFrame|- model : GameModel\l- panel : GamePanel\l- scoreDialogs : ScoreDialogs\l- timer : Timer\l|+ start()\l- updateGame()\l- bindKeys()\l}"];
-        GamePanel [label="{GamePanel : JPanel|- model : GameModel\l- sprites : BearSprites\l|# paintComponent(graphics)\l~ animate(elapsed, walking)\l}"];
+        GamePanel [label="{GamePanel : JPanel|- model : GameModel\l- sprites : BearSprites\l- parkSprites : ParkSprites\l|# paintComponent(graphics)\l~ animate(elapsed, walking)\l}"];
         ScoreDialogs [label="{ScoreDialogs|- repository : ScoreRepository\l|~ offerSave(model)\l~ showTopTen()\l}"];
         BearSprites [label="{BearSprites|- idle : BufferedImage\l- walk : BufferedImage\l|~ draw(graphics, pose)\l}"];
+        ParkSprites [label="{ParkSprites|- tree, goldenBasket, ranger : BufferedImage\l|~ drawTree(graphics, tileSize)\l~ drawBasket(graphics, tileSize)\l~ drawRanger(graphics, tileSize)\l}"];
+        SpriteImages [label="{SpriteImages|~ load(filename) : BufferedImage}"];
     }
     subgraph cluster_model {
         label="hu.yogibear.model · no dependency on the view"; color="#67885b";
@@ -32,6 +34,9 @@ digraph Classes {
     GameWindow -> GameModel [label="sends input"];
     GamePanel -> GameModel [label="reads"];
     GamePanel -> BearSprites [arrowtail=diamond, dir=back, label="1"];
+    GamePanel -> ParkSprites [arrowtail=diamond, dir=back, label="1"];
+    BearSprites -> SpriteImages [label="loads artwork"];
+    ParkSprites -> SpriteImages [label="loads artwork"];
     ScoreDialogs -> ScoreRepository [label="uses"];
     GameModel -> LevelSource [label="uses"];
     GameModel -> Level [label="1"];

@@ -18,7 +18,7 @@ Collect picnic baskets as Yogi Bear, avoiding ranger patrols. Finish a level to 
 Separate model and view packages; the model never calls Swing or the view. WASD movement, elapsed level timer, playable generated levels, SQLite top-ten scores, restart menu. Documentation includes task analysis, UML, algorithms, event handlers, Javadoc, model unit tests and black-box screenshots. README must remain blank. Source is pushed to mortalsilk/yogibear.
 
 ## Brand Commitments
-Use the supplied little-bear-idle.png and little-bear-walk.png sprite sheets. Keep code understandable at third-semester level. Simple graphics are explicitly requested.
+Use the supplied bear sheets, DetectiveFromTheFutur.rar character, SimpleTrees trees and golden-chest.png artwork. Keep the collectible named golden basket. Use the system default UI font and omit the former header subtitle. Keep code understandable at third-semester level. Simple graphics are explicitly requested.
 
 ## Open Decisions
 No additional course constraints were supplied in response to the session's question. Use the stated assumptions for this implementation; they are not standing user preferences.

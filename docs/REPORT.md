@@ -41,6 +41,8 @@ The diagram source is [classes.dot](classes.dot). Solid arrows show associations
 | `view.GameWindow` | Translates keys, menu actions, focus and timer events into model calls. |
 | `view.GamePanel` | Reads model state and draws the park using Graphics2D. |
 | `view.BearSprites` | Loads and draws the supplied idle and four-frame walking sheets. |
+| `view.ParkSprites` | Draws the supplied detective, SimpleTrees pine and golden basket artwork. |
+| `view.SpriteImages` | Shared resource loading and startup error reporting for all sprite images. |
 | `view.ScoreDialogs` | Displays native score, validation and database-error dialogs. |
 
 Dependencies flow from the view to the model. The model imports no Swing, AWT or view classes, and never invokes the view. The window polls current state after model operations rather than making the model notify a Swing listener. JDBC remains in the model package because persistent scores are part of the domain boundary and the assignment asks for model-only unit tests.
@@ -77,9 +79,11 @@ A fresh level resets its own timer; lives and score belong to the run. Closing a
 
 ### Graphics and supplied assets
 
-All game graphics are rendered in `GamePanel.paintComponent` using Graphics2D. Terrain and other game items use simple shapes. Board tile size is calculated from available width and height, keeping the complete board and instructions visible at the minimum window size. A copied Graphics2D context is disposed after painting.
+All game graphics are rendered in `GamePanel.paintComponent` using Graphics2D. Mountains and state markers use simple shapes; trees, rangers and golden baskets use the supplied sprite artwork. Board tile size is calculated from available width and height, keeping the complete board and instructions visible at the minimum window size. A copied Graphics2D context is disposed after painting.
 
-The original assets are retained at the repository root and copied into `src/main/resources/sprites` for JAR packaging. `little-bear-idle.png` is one 32 × 32 frame. `little-bear-walk.png` contains four adjacent 32 × 32 frames. The renderer selects a walking frame every 120 ms and mirrors it when Yogi faces left. Nearest-neighbor interpolation preserves the pixel artwork. No third-party art or invented asset license is added; the two sheets were supplied with the assignment workspace.
+The original assets are retained at the repository root and copied into `src/main/resources/sprites` for JAR packaging. `little-bear-idle.png` is one 32 × 32 frame. `little-bear-walk.png` contains four adjacent 32 × 32 frames. The renderer selects a walking frame every 120 ms and mirrors it when Yogi faces left. Nearest-neighbor interpolation preserves the pixel artwork. The ranger uses the detective idle frame from `DetectiveFromTheFutur.rar`; trees use the pine from the outlined SimpleTrees sheet. Golden baskets use the supplied golden chest image while retaining their in-game name. `ParkSprites` selects the visible regions and scales them proportionally inside a tile. The unchanged originals and SimpleTrees license notice are retained; [ASSETS.md](ASSETS.md) records the source files, selected regions and attribution.
+
+All UI text uses the default font provided by the system Swing look and feel. The board takes `UIManager.getFont("Label.font")` and derives only its size and weight for headings and statistics, without naming a font family. Native menus, tables and dialogs keep their system defaults. The header has no subtitle.
 
 ### Database and error handling
 

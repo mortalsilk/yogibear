@@ -4,8 +4,6 @@ import hu.yogibear.model.Direction;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 
 /** Loads the supplied 32-pixel sheets and preserves their crisp pixel edges. */
 final class BearSprites {
@@ -28,16 +26,11 @@ final class BearSprites {
     }
 
     private BufferedImage load(String filename) {
-        try (var stream = BearSprites.class.getResourceAsStream("/sprites/" + filename)) {
-            if (stream == null) { throw new IOException("Sprite is missing: " + filename); }
-            BufferedImage image = ImageIO.read(stream);
-            if (image == null || image.getHeight() != FRAME_SIZE || image.getWidth() % FRAME_SIZE != 0) {
-                throw new IOException("Invalid sprite sheet: " + filename);
-            }
-            return image;
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot load the bear graphics.", exception);
+        BufferedImage image = SpriteImages.load(filename);
+        if (image.getHeight() != FRAME_SIZE || image.getWidth() % FRAME_SIZE != 0) {
+            throw new IllegalStateException("Invalid bear sprite sheet: " + filename);
         }
+        return image;
     }
 
     record BearPose(int tileSize, Direction facing, boolean walking, long animationMillis) { }

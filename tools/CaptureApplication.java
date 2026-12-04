@@ -16,6 +16,7 @@ public final class CaptureApplication {
     private static Path output;
 
     public static void main(String[] args) throws Exception {
+        UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         output = Path.of(args.length == 0 ? "docs/screenshots" : args[0]);
         Files.createDirectories(output);
         Path database = Files.createTempDirectory("yogi-black-box-").resolve("scores.db");
@@ -58,7 +59,7 @@ public final class CaptureApplication {
             SwingUtilities.invokeAndWait(() -> {
                 window = new GameWindow(new GameModel(number -> lossFixture()), new SqliteScoreRepository(database));
                 window.start();
-            window.setLocation(0, 0);
+                window.setLocation(0, 0);
             });
             Thread.sleep(700);
         }

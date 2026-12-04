@@ -26,4 +26,7 @@ The supplied bear's walking frames animate while a movement key is held. A pale 
 Pause dims the board and explains the resume key. Game over dims the board, then offers native name entry. Validation explains required input and offers correction; Cancel discards the score. Scores have a distinct empty state, a ranked table, and a recoverable database-error dialog. Restart clears the run. Focus loss pauses the model and clears held keys.
 
 ## Quality bar and honest risk
-Readable, native, unambiguous controls at the two shipped desktop sizes. Simple procedural graphics are appropriate to the assignment. Color-blind hazard identification also uses outlines and shapes. Graphics2D text uses installed Java logical fonts to preserve cross-platform portability; no web typography or mobile conventions apply. Desktop game content is not fully screen-reader navigable.
+Readable, native, unambiguous controls at the two shipped desktop sizes. The supplied detective, SimpleTrees pine and golden chest represent rangers, trees and golden baskets; only mountains and state markers remain procedural. Color-blind hazard identification also uses outlines and shapes. Graphics2D text derives its size and weight from the system look and feel’s Label.font, with no fixed font family; no web typography or mobile conventions apply. Desktop game content is not fully screen-reader navigable.
+
+## Requested asset and font update
+Use the supplied detective for rangers, SimpleTrees pine for trees, and golden chest artwork for collectibles still called golden baskets. Omit the header subtitle. All UI text follows the current system look and feel’s default font.

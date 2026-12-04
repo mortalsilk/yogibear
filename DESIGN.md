@@ -6,9 +6,6 @@ colors:
   ink: "#214130"
   grass: "#c2d39d"
   grass-alternate: "#bcce97"
-  tree: "#355f40"
-  gold: "#f4bf4a"
-  basket-outline: "#71431f"
   entrance: "#f1e2ad"
   protection: "#fae78d"
   ranger-outline: "#a4402a"
@@ -16,39 +13,34 @@ colors:
   pause-veil: "rgba(23, 45, 34, 0.843137)"
 typography:
   title:
-    fontFamily: "Serif"
+    fontFamily: "System default (Label.font)"
     fontSize: "32px"
     fontWeight: 700
   display:
-    fontFamily: "Serif"
+    fontFamily: "System default (Label.font)"
     fontSize: "36px"
     fontWeight: 700
   statistic:
-    fontFamily: "SansSerif"
+    fontFamily: "System default (Label.font)"
     fontSize: "23px"
     fontWeight: 700
   statistic-label:
-    fontFamily: "SansSerif"
+    fontFamily: "System default (Label.font)"
     fontSize: "11px"
     fontWeight: 400
-  subtitle:
-    fontFamily: "SansSerif"
-    fontSize: "13px"
-    fontWeight: 400
   body:
-    fontFamily: "SansSerif"
+    fontFamily: "System default (Label.font)"
     fontSize: "12px"
     fontWeight: 400
   control-label:
-    fontFamily: "SansSerif"
+    fontFamily: "System default (Label.font)"
     fontSize: "13px"
     fontWeight: 700
   overlay-body:
-    fontFamily: "SansSerif"
+    fontFamily: "System default (Label.font)"
     fontSize: "15px"
     fontWeight: 400
 rounded:
-  basket: "2px"
   ranger: "3px"
   entrance: "4px"
 spacing:
@@ -64,9 +56,8 @@ components:
   statistic:
     textColor: "{colors.ink}"
     typography: "{typography.statistic}"
-  basket:
-    backgroundColor: "{colors.gold}"
-    rounded: "{rounded.basket}"
+  basket: {}
+  tree: {}
   entrance:
     backgroundColor: "{colors.entrance}"
     rounded: "{rounded.entrance}"
@@ -84,15 +75,15 @@ components:
 
 **Creative North Star: "Park trail map"**
 
-A quiet cream surround and forest ink frame a simple, readable park board. Olive checkerboard tiles distinguish discrete movement; flat trees, mountains, baskets and rangers keep the Graphics2D drawing understandable at third-semester level.
+A quiet cream surround and forest ink frame a simple, readable park board. Olive checkerboard tiles distinguish discrete movement; supplied pixel-art trees, rangers and golden baskets sit beside simple Graphics2D mountains and state markers.
 
-The supplied bear sprite sheets provide the character detail. Java logical fonts and standard Swing menus and dialogs preserve portability; this is a desktop game rather than a web component system.
+The supplied bear, detective, SimpleTrees and chest artwork provide the character and scenery detail. All text follows the current system look and feel’s default font. Standard Swing menus and dialogs preserve native behavior.
 
 **Key Characteristics:**
 
 - Natural map colors with gold collectibles.
 - A dominant, centered tile board with visible keyboard guidance.
-- Crisp supplied sprites beside simple procedural scenery.
+- Crisp supplied sprites beside simple mountain and state-marker shapes.
 - Native Swing menus, input and score dialogs.
 
 ## Colors
@@ -106,11 +97,10 @@ Warm paper, forest ink and restrained olive tiles establish the map; gold marks 
 ### Secondary
 
 - **Grass / Grass Alternate:** alternating traversable squares, with a quiet value difference.
-- **Tree:** the darker tier of the two-tone tree canopy.
 
 ### Tertiary
 
-- **Gold / Basket Outline:** collectible basket body, handle and details; gold also supplies ranger badges.
+- **Sprite colors:** the supplied PNG artwork owns the tree, detective and golden basket colors; these are not separately redrawn or recolored.
 - **Entrance:** permanent pale tile with a dark outline.
 - **Protection:** pale gold disc behind the bear, accompanied by a written safety message while active.
 - **Ranger Outline:** danger boundary around each ranger’s tile.
@@ -125,9 +115,9 @@ Warm paper, forest ink and restrained olive tiles establish the map; gold marks 
 
 ## Typography
 
-Java logical **Serif** supplies the bold game title and overlay heading. Java logical **SansSerif** supplies metrics and instructions. These map to installed platform fonts; their exact glyphs and metrics can differ between machines. They are an explicit portability choice for this Swing assignment, not a recommendation for unrelated display typography.
+All UI text uses the default font provided by the system Swing look and feel. `GamePanel` reads `UIManager.getFont("Label.font")` and derives only size and weight; it never names a font family. Menus, dialogs, tables and input fields retain their standard look-and-feel fonts. The selected family therefore follows the environment where the application runs.
 
-The observed ramp is title (32), overlay display (36), statistic value (23), overlay explanation (15), subtitle and bold movement prompt (13), ordinary guidance (12), and statistic label (11), all Java font sizes. Frontmatter uses px for portable token notation; the implementation uses `new Font` integer sizes. Text baselines are explicitly positioned; there is no shared line-height or letter-spacing token. Uppercase PARK, BASKETS, LIVES and LEVEL TIME are functional metric labels. Menus, dialogs, tables and input fields retain the active Swing look and feel’s font defaults.
+The size ramp remains title (32), overlay heading (36), statistic value (23), overlay explanation (15), bold movement prompt (13), ordinary guidance (12), and statistic label (11). The former header subtitle is removed. Frontmatter uses px for token notation; the implementation uses Java font sizes and `deriveFont`.
 
 ## Layout
 
@@ -137,13 +127,15 @@ The header uses roughly (28px) side insets, a divider at y (85), and guidance at
 
 ## Elevation & Depth
 
-The game drawing is flat: no custom shadows, gradients or raised cards. Shape overlap and darker tree tiers distinguish terrain. The bear is drawn after rangers and terrain. Pause and game over lay a translucent veil over the board, keeping its layout visible beneath centered paper-colored text. Native Swing chrome can have its own theme-provided depth.
+The game drawing is flat: no custom shadows, gradients or raised cards. Sprite silhouettes and shape overlap distinguish terrain. The bear is drawn after rangers and terrain. Pause and game over lay a translucent veil over the board, keeping its layout visible beneath centered paper-colored text. Native Swing chrome can have its own theme-provided depth.
 
 **The Board State Rule.** Dim only the board for pause and game over; keep the surrounding status and keyboard guidance visible.
 
 ## Shapes
 
-Use square checkerboard cells, triangular tree and mountain silhouettes, and small recognizable basket and ranger figures. Basket and entrance outlines use (2px) strokes, as do ranger tile outlines. Graphics2D round-rectangle arc dimensions are (4 × 4) for baskets, (6 × 6) for ranger boundaries and (8 × 8) for entrances; the rounded tokens express their equivalent half-arc corner radii. These are small local curves, not a global rounded-container style. The protection marker is a filled disc inset (2px) from its cell.
+Use square checkerboard cells and simple triangular mountains. Trees, golden baskets and ranger figures are supplied PNG sprites. `ParkSprites` centers them with three pixels of tile padding and preserves their proportions. The pine is selected from the outlined SimpleTrees sheet, the detective from its idle frame, and the golden basket from the supplied chest image. Source images are unchanged. See [asset credits](docs/ASSETS.md).
+
+Ranger boundaries have (6 × 6) round-rectangle arcs and entrance markers have (8 × 8) arcs, both with a (2px) outline. The protection marker is a filled disc inset (2px) from its cell.
 
 ## Components
 
@@ -153,7 +145,7 @@ A title at left and four labeled values at right provide a stable reading order.
 
 ### Park board and collectibles
 
-Terrain and baskets are clipped to each tile; basket handles and brown outlines keep rewards recognizable. Trees and mountains block movement. The entrance has a permanent outlined pale tile. Rangers have red rounded tile boundaries independently of their small uniform figures.
+Terrain and golden baskets are clipped to each tile. Golden chest artwork represents the collectible, which remains named golden basket throughout the UI. Trees and mountains block movement. The entrance has a permanent outlined pale tile. Rangers use the detective sprite inside a red outlined tile.
 
 ### Bear and protection
 
@@ -167,7 +159,7 @@ Pause centers “Taking a breather” and a resume instruction on the dimmed boa
 
 Use JMenuBar/JMenu/JMenuItem, JOptionPane, JTextField supplied by JOptionPane, and JTable inside JScrollPane without custom control skins. The Game menu provides run actions, help and scores. Name validation and database recovery use native warning/error dialogs; Cancel skips saving. Scores show an empty message or a noneditable Rank/Player/Baskets/Park table. Hover, focus, selection and button appearance belong to the active Swing look and feel.
 
-The sidecar’s five static custom-component previews translate the drawn game elements into self-contained HTML/SVG for inspection only. They are not alternate web implementations or replicas of native Swing controls, and have no invented hover interactions.
+The sidecar’s static custom-component previews translate the drawn game elements into self-contained HTML/SVG for inspection only. They are documentation previews, not alternate web implementations or replicas of native Swing controls. Sprite previews embed the actual supplied PNGs.
 
 ## Do's and Don'ts
 

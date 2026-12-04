@@ -2,6 +2,8 @@
 
 The game was exercised through its Swing interface on 4 December 2026 using JDK 25 with Java 17 compilation. Screenshots were captured from an isolated Xvfb display. The screenshots have no operating-system window decorations because the virtual display has no window manager. Game controls were exercised through their registered Swing key-binding and menu actions; Robot entered text in native dialogs. No live model state was inspected or edited during the recorded checks. Production game rules handled every action. The automated GUI driver is a development tool, not part of the submitted game's runtime or JUnit suite.
 
+The refreshed captures include the detective rangers, SimpleTrees pines, golden chest artwork still named golden baskets, and system-default UI font. The removed header subtitle is absent at both window sizes.
+
 ## Observed cases
 
 | Case | Input and expected result | Observed result and evidence |
