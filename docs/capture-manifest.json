@@ -1,6 +1,6 @@
 {
-  "applicationRevision": "c4c654b4b09f7c9f45f99d95b372f8783d1a331b",
-  "capturedAtUtc": "2026-12-04T15:41:06.348819+00:00",
+  "applicationRevision": "986348469780102e0af1d02d68663d8b46914cbf",
+  "capturedAtUtc": "2026-12-04T15:45:32.890246+00:00",
   "captureMethod": "Live Swing root panes and visible owned dialogs rendered on the event dispatch thread, without operating-system decorations.",
   "captureTool": "../tools/CaptureApplication.java",
   "captureToolSha256": "c095ccafefb3a59b046747412678513b0c2946e50ac62e2c66c00c945711ce07",
@@ -64,13 +64,13 @@
       "file": "screenshots/10-persisted-score.png",
       "width": 900,
       "height": 833,
-      "sha256": "ae6e5de0a2e52b787138bc481950ed459ce274e78a265c0b498938feddf7f5e3"
+      "sha256": "72d882306c97f3f5088894b2ebf7015954f94518a31d1863aa91bdd9c6d6035a"
     },
     {
       "file": "screenshots/11-database-error.png",
       "width": 900,
       "height": 833,
-      "sha256": "7134459fdc1056033dd122fbb8df1d481dab4e45689a705b725dda04a4772c7a"
+      "sha256": "460c6b6a687c382d620680fa7c7c3eb5ac86d49612b6c1ee81deab9e12f37343"
     },
     {
       "file": "screenshots/12-minimum-size.png",
